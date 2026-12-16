@@ -1,0 +1,17 @@
+%%% manual codepoint access to pull a couple symbols from mathabx
+% if you want to do this yourself, check the "font tables" section of https://tex.org.uk/fonts/mathabx/mathtest.pdf
+% replace `matha` here with the family (matha, mathb, or mathx) whose table you're taking the symbol from
+% replace `"CE` / `"CF` here with the code for the desired symbol, as read from the font table; there are two ways to read it.
+% 1: you can use the row labels on the left, followed by the column label on the top; this will give you a code in octal, which you prepend by an apostrophe (`'`). for example, looking at row `'31x`, and column `'7`, we see the nested greater-than sign has octal code `'317`. (notice that 317 in octal is CF in hexadecimal.)
+% 2: you can use the row labels on the right, followed by the column label on either the top or bottom, depending on which sub-row you're in; this will give you a code in hexadecimal, which you prepend by a quotation mark (`"`). for example, looking at row `"C` and the last column, and then looking at the *lower* of the two symbols (so we want the *bottom* column labels), we see the nested greater-than sign has hexadecimal code `"CF`. (notice that CF in hexadecimal is 317 in octal.)
+
+% declare the font name and parameters
+\DeclareFontFamily{U}{matha}{\hyphenchar\font45}
+\DeclareFontShape{U}{matha}{m}{n}{
+      <5> <6> <7> <8> <9> <10> gen * matha
+      <10.95> matha10 <12> <14.4> <17.28> <20.74> <24.88> matha12
+      }{}
+
+% now we can define as many symbols from that font as we want
+\newcommand{\nestedlt}{\mathbin{\hbox{\usefont{U}{matha}{m}{n}\symbol{\string"CE}}}}
+\newcommand{\nestedgt}{\mathbin{\hbox{\usefont{U}{matha}{m}{n}\symbol{\string"CF}}}}
