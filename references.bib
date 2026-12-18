@@ -1,0 +1,38 @@
+% see here for a general reference of how bibtex works:
+% https://en.wikibooks.org/wiki/LaTeX/Bibliography_Management#BibTeX
+% if you want to cite something that you've given key "foo", do \cite{foo}
+% if it's a book and you want to cite a specific page range from it, do \cite[startpage-endpage]{foo}
+
+% citation guidelines:
+% journal articles:
+% AUTHOR(s), `TITLE', \emph{JOURNAL}, VOL.NUMBER (YEAR), PAGES
+% books:
+% AUTHOR(s), \emph{TITLE}, PUBLISHER, YEAR
+% urls:
+% AUTHOR(s), ``TITLE", \verb|URL| (DATE), last accessed DATE
+% examples of each are given below.
+
+% biblatex is very finicky about the format it receives parameters in. if you make some tiny change and suddenly your entire document stops compiling (especially if it comes with a very large number of random-looking errors), it is most likely some bibliography entry with an invalid field. for example, check for percent signs (%) and underscores (_), as these (usually) need to be escaped with a backslash before them, and check for author names that aren't of the usual "firstname surname" form, since these need an extra set of braces around them (as do LaTeX commands)
+
+@book{texbook,
+    author = {Knuth, Donald E.},
+    title = {The {\TeX} Book}, % commands etc should be in an extra pair of braces
+    publisher = {Addison-Wesley Professional},
+    year = {1986},
+}
+@article{knuth:1984,
+    author = {Knuth, Donald E.},
+    title = {Literate Programming},
+    journal = {The Computer Journal},
+    volume = {27},
+    number = {2},
+    year = {1984},
+    pages = {97--111},
+}
+@online{egreg-lengths,
+    author = {{egreg}}, % needs to be put in extra braces if not a full person's name; if there are multiple authors, each separate author that is not a full person's name should be in its own set of extra braces
+    title = {Lengths and when to use them},
+    url = {https://tex.stackexchange.com/a/41488},
+    date = {2012-01-18},
+    urldate = {2026-03-10},
+}

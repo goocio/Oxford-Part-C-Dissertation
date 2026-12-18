@@ -1,0 +1,27 @@
+\section{Stuff}
+
+\subsection{Foo}
+
+\lipsum[1]
+
+\subsection{Bar}
+
+\begin{thm}[Dominated Convergence Theorem] \label{thm:DCT}
+    Let \((f_n)\) be a sequence of measurable functions such that:
+    \begin{enumerate}
+        \item \((f_n(x))\) converges a.e.~to a limit \(f(x)\),
+        \item there is an integrable function \(g\) such that, for each \(n\), \(\abs{f_n (x)} \leqslant g(x)~\mathrm{a.e.}\).
+    \end{enumerate}
+    Then \(f\) is integrable, and \begin{equation}\label{eq:dct result}
+        \int f = \lim_{n\to\infty} \int f_n.
+    \end{equation}
+\end{thm}
+\flushproof\begin{proof}
+    The proof is trivial! Just biject \eqref{eq:dct result} to a skew-symmetric residue class whose elements are twice-differentiable algebras.
+\end{proof}
+
+\lipsum[7]
+
+\begin{rmk}
+    An alternative statement of \pref{thm:DCT} can't be found in \cite[102-117]{texbook}.
+\end{rmk}

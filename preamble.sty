@@ -1,4 +1,138 @@
-%%% manual codepoint access to pull a couple symbols from mathabx
+% A bare-bones preamble for you to customize.
+
+%%%%% PACKAGES
+
+% see README.md for descriptions of each of these packages
+
+%%% macros for maths/science
+\RequirePackage{mathtools}
+%% \RequirePackage{amsmath} % already included in diss.cls
+% \RequirePackage{tensor}
+% \RequirePackage{cancel}
+% \RequirePackage{physics} % using this *will* cause clashes (search %PHYSICS)
+\RequirePackage{siunitx}
+% \RequirePackage{mhchem}
+% \RequirePackage{nicematrix}
+
+
+%%% symbols
+\RequirePackage{amssymb}
+\RequirePackage{stmaryrd}
+% \RequirePackage{mathabx}
+% \RequirePackage{pifont}
+% \RequirePackage{wasysym}
+% \RequirePackage{esint}
+
+
+%%% Fonts
+\RequirePackage{amsfonts}
+\RequirePackage{mathrsfs}
+\RequirePackage{bbm}
+
+
+%%% Figures / diagrams
+% \RequirePackage{float}
+\RequirePackage{caption} \captionsetup{width=0.9\textwidth, font=small}
+% \RequirePackage{subfig}
+% \RequirePackage{subcaption}
+\RequirePackage{graphicx}
+% \RequirePackage{pdfpages}
+%% \RequirePackage{svg} % already included in diss.cls
+% \RequirePackage{tikz} \usetikzlibrary{arrows,shapes,positioning,intersections} % there are lots of tikz libraries, these are just some of the more commonly needed ones
+% \RequirePackage{tikz-cd}
+% \RequirePackage{pgfplots}
+% \RequirePackage{csquotes}
+\RequirePackage{tabularx}
+% \RequirePackage{array}
+% \RequirePackage{booktabs}
+% \RequirePackage{listings}
+
+
+%%% Layout / formatting
+%% \RequirePackage{geometry} % already included in diss.cls
+%% \RequirePackage{titlesec} % already included in diss.cls
+%% \RequirePackage{fancyhdr} % already included in diss.cls
+%% \RequirePackage{enumitem} % already included in diss.cls
+%% \RequirePackage{amsthm} % already included in diss.cls, if not using the color-theorems class option
+%% \RequirePackage{tcolorbox} % already included in diss.cls, if using the color-theorems class option
+% \RequirePackage{minipage}
+% \RequirePackage{wrapfig}
+% \RequirePackage{wrapblock} % overleaf doesn't have this natively! you need to download it yourself
+\RequirePackage[stretch=10]{microtype}
+% \RequirePackage{tabto}
+
+
+%%% Backmatter / bibliography
+%% \RequirePackage{tocbibind} % already included in diss.cls
+%% \RequirePackage{biblatex} % already included in diss.cls
+% \RequirePackage{appendix}
+%% \RequirePackage{hyperref} % already included in diss.cls
+\RequirePackage{url}
+
+
+%%% Miscellaneous
+\RequirePackage{xcolor}
+% \RequirePackage{cleveref}
+% \RequirePackage{todonotes}
+%% \RequirePackage{accsupp} % already included in diss.cls
+%% \RequirePackage{etoolbox} % already included in diss.cls
+
+
+
+%%%%% MACROS
+
+% brackets
+\newcommand*{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand*{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand*{\round}[1]{\left\lfloor #1\right\rceil}
+\newcommand*{\abs}[1]{\left\lvert#1\right\rvert}%PHYSICS
+\newcommand*{\norm}[1]{\left\|#1\right\|}%PHYSICS
+
+% functions/operators
+\newcommand*{\sech}{\operatorname{sech}}%PHYSICS
+\newcommand*{\csch}{\operatorname{csch}}%PHYSICS
+\newcommand*{\arcsec}{\operatorname{arcsec}}%PHYSICS
+\newcommand*{\arccot}{\operatorname{arccot}}%PHYSICS
+\newcommand*{\arccsc}{\operatorname{arccsc}}%PHYSICS
+\newcommand*{\arcosh}{\operatorname{arcosh}}
+\newcommand*{\arsinh}{\operatorname{arsinh}}
+\newcommand*{\artanh}{\operatorname{artanh}}
+\newcommand*{\arsech}{\operatorname{arsech}}
+\newcommand*{\arcsch}{\operatorname{arcsch}}
+\newcommand*{\arcoth}{\operatorname{arcoth}}
+\newcommand*{\lcm}{\operatorname{lcm}}
+\newcommand*{\hcf}{\operatorname{hcf}}
+\newcommand*{\sgn}{\operatorname{sgn}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+% calculus
+\newcommand*{\dd}{\mathop{}\!\mathrm d}%PHYSICS % d_ in integrals / differential forms
+\newcommand*{\dv}[2]{\frac{\mathrm d#1}{\mathrm d#2}}%PHYSICS % derivative
+\newcommand*{\pdv}[2]{\frac{\partial #1}{\partial #2}}%PHYSICS % partial derivative
+\newcommand*{\grad}{\boldsymbol{\nabla}}%PHYSICS % grad operator
+
+
+
+%%%%% CUSTOM SYMBOLS (for demo purposes)
+
+%%% demo of \mathchoice
+
+% \mathchoice lets you specify what a symbol looks like in each math "style" (think of how \int changes when put inline vs in display, or when put in a fraction or superscript)
+% here we're using it to create a command for "small o"/"little o" notation
+
+\newcommand*{\smallo}{%
+	\mathchoice%
+		{{\scriptstyle\mathcal{O}}}% \displaystyle
+		{{\scriptstyle\mathcal{O}}}% \textstyle
+		{{\scriptscriptstyle\mathcal{O}}}% \scriptstyle
+		{\scalebox{.7}{$\scriptscriptstyle\mathcal{O}$}}% \scriptscriptstyle
+}
+
+
+%%% demo of manual codepoint access for fonts/symbols
+
+% here we pull a couple symbols from mathabx without having to import the whole thing
 % if you want to do this yourself, check the "font tables" section of https://tex.org.uk/fonts/mathabx/mathtest.pdf
 % replace `matha` here with the family (matha, mathb, or mathx) whose table you're taking the symbol from
 % replace `"CE` / `"CF` here with the code for the desired symbol, as read from the font table; there are two ways to read it.
