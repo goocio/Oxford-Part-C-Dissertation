@@ -1,4 +1,4 @@
-This is a template for Oxford Mathematics 4th year disserations. It is derived from my pre-existing [template for BSPs](https://github.com/goocio/BSP).
+This is a template for Oxford Mathematics 4th year disserations. It is derived from my pre-existing [template for BSPs](https://github.com/goocio/BSP). This is not an official template, but it is designed to fit all of the official guidance given for said dissertations.
 
 
 
