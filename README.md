@@ -157,7 +157,7 @@ The boxes are checked based on whether or not the corresponding package is one i
 
 - [x] `hyperref`: gives you hyperlinks (both internal and external). Be warned, since the hoops this package has to jump through to get the $\LaTeX$ compiler to let you have hyperlinks within your document *will* tank your compile times and *will* cause certain other macros/packages to break in strange and confusing ways (e.g., it makes you have to use dodgy workarounds to get verbatim in footnotes or to get maths in headings); this package is completely essential, though, so one does simply have to deal with it.
 
-- [x] `url`: useful for typesetting URLs outside the bibliography, or if URLs *in* the bibliography aren't appearing quite how you want them to (especially with respect to linebreaks at hyphens).
+- [x] `xurl`: makes URLs (as typeset by `\url{...}`) interact better with linebreaks, fixing "underfull hbox" or "overfull hbox" errors caused by URLs not fitting the line nicely.
 
 
 ### Miscellaneous
